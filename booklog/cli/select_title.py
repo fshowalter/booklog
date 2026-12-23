@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import html
-from collections.abc import Iterable
+from collections.abc import Collection
 
 from prompt_toolkit.formatted_text import AnyFormattedText
 from prompt_toolkit.shortcuts import confirm
@@ -45,7 +45,7 @@ def search_titles(query: str) -> list[repository_api.Title]:
 
 
 def build_title_options(
-    titles: Iterable[repository_api.Title],
+    titles: Collection[repository_api.Title],
 ) -> list[TitleOption]:
     if not titles:
         return [(None, "Search Again")]

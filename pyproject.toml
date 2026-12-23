@@ -19,21 +19,13 @@ package = true
 booklog = "booklog.cli.main:prompt"
 
 [dependency-groups]
-dev = [
-  "ruff==0.17.8",
-  "mypy==2.5.0",
-  "pytest==9.2.0",
-  "types-python-slugify==8.0.2.20240310",
-  "types-pyyaml==6.0.12.20261220",
-]
+dev = ["ruff==0.17.8", "pytest==9.2.0", "ty>=1.5.0"]
 
 [tool.ruff]
 # Ruff config: https://docs.astral.sh/ruff/settings
 target-version = "py313"
 line-length = 100
-extend-exclude = [
-  "tests/fixtures/**",
-]
+extend-exclude = ["tests/fixtures/**"]
 
 [tool.ruff.format]
 quote-style = "double"
@@ -43,6 +35,7 @@ preview = true
 [tool.ruff.lint]
 select = [
   "A",    # flake8-builtins
+  "ANN",  # flake8-annotations
   "B",    # flake8-bugbear
   "C4",   # flake8-comprehensions
   "C90",  # maccabe
@@ -65,6 +58,7 @@ select = [
   "PL",   # pylint
   "PT",   # flake8-pytest-style
   "PTH",  # flake8-use-pathlib
+  "PYI",  # flake8-pyi
   "Q",    # flake8-quotes
   "RET",  # flake8-return
   "RSE",  # flake8-raise
@@ -117,10 +111,11 @@ pylint.max-args = 6
   "N815",
 ] # Allow camelCase in JSON TypedDicts
 
-[tool.mypy]
-python_version = "3.13"
-strict = true
-mypy_path = "booklog/stubs"
+[tool.ty.rules]
+dynamic-function-decorator-return = "error"
+missing-type-argument = "error"
+possibly-unresolved-reference = "error"
+unsound-return = "error"
 
 [tool.pytest.ini_options]
 # py.test configuration: http://doc.pytest.org/en/latest/customize.html
