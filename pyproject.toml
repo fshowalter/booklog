@@ -19,7 +19,7 @@ package = true
 booklog = "booklog.cli.main:prompt"
 
 [dependency-groups]
-dev = ["ruff==0.17.8", "pytest==9.2.0", "ty>=1.5.0"]
+dev = ["ruff==0.17.8", "pytest==9.2.0", "ty==1.5.0"]
 
 [tool.ruff]
 # Ruff config: https://docs.astral.sh/ruff/settings
