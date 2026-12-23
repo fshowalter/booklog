@@ -50,7 +50,9 @@ def format_author_works(author: repository_api.Author) -> str:
 def build_author_options(
     authors: Iterable[repository_api.Author],
 ) -> list[AuthorOption]:
-    if not authors:
+    collected = tuple(authors)
+
+    if not collected:
         return [(None, "Search Again")]
 
     return [
@@ -58,5 +60,5 @@ def build_author_options(
             author,
             f"<cyan>{html.escape(author.sort_name)}</cyan> ({format_author_works(author)})",
         )
-        for author in authors
+        for author in collected
     ]

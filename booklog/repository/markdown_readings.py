@@ -17,10 +17,10 @@ FM_REGEX = re.compile(r"^-{3,}\s*$", re.MULTILINE)
 
 
 class BlockCollectionIndentDumper(yaml.Dumper):
-    def increase_indent(self, flow: bool = False, indentless: bool = False) -> None:  # noqa: FBT001 FBT002
+    def increase_indent(self, flow: bool = False, indentless: bool = False) -> Any:  # noqa: FBT001 FBT002, ANN401
         return super().increase_indent(flow, indentless=False)
 
-    def ignore_aliases(self, data: Any) -> bool:
+    def ignore_aliases(self, data: Any) -> bool:  # ruff: ignore[ANN401]
         return True
 
 
@@ -39,7 +39,7 @@ class MarkdownReading(TypedDict):
     timeline: list[TimelineEntry]
 
 
-def _represent_none(self: Any, _: Any) -> Any:
+def _represent_none(self: Any, _: Any) -> Any:  # ruff: ignore[ANN401]
     return self.represent_scalar("tag:yaml.org,2002:null", "null")
 
 
