@@ -10,9 +10,9 @@ import yaml
 _FM_REGEX = re.compile(r"^-{3,}\s*$", re.MULTILINE)
 
 
-def read_yaml_frontmatter(file_path: Path) -> dict[str, Any]:  # type: ignore[type-arg]
+def read_yaml_frontmatter(file_path: Path) -> dict[str, Any]:
     _, frontmatter, _ = _FM_REGEX.split(file_path.read_text(), 2)
-    return yaml.safe_load(frontmatter)  # type: ignore[no-any-return]
+    return yaml.safe_load(frontmatter)
 
 
 @pytest.fixture(autouse=True)
